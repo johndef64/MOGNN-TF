@@ -1,8 +1,8 @@
 # TCGA-PANCAN
 ## Pipeline per i dati provenienti dal dataset PANCAN di Xena
 1. **get_pancan_tcga.py**: Scarica i dati raw all'interno di data/pancan_tcga e li allinea in formato "sample x features" all'interno di data/pancan_tcga/processed
-2. **process_data_pancan.py**: processa i dati dei file secondo quanto descritto nel readme in "Repo-tesi/datasets", vengono selezionati i campioni comuni. (eseguire prima Repo-tesi/datasets/load_interaction.py). Output in "data/omics" 
-3. **data_wrapper.py**: Processa i file in "dataset/omics" ed i file di inerazione GGI e miRNA-gene in "Repo-tesi/datasets/data/prior_knowledge" per adattarli alla pipeline di Multimodal (Li 24):
+2. **process_data_pancan.py**: processa i dati dei file secondo quanto descritto nel readme in "datasets", vengono selezionati i campioni comuni. (eseguire prima datasets/load_interaction.py). Output in "data/omics" 
+3. **data_wrapper.py**: Processa i file in "dataset/omics" ed i file di inerazione GGI e miRNA-gene in "datasets/data/prior_knowledge" per adattarli alla pipeline di Multimodal (Li 24):
     1. Pulizia dati clinici per ottenere le classi
     2. Filtraggio dei geni comuni tra expression, cnv e nodi di Biogrid
     3. Filtraggio dei miRNA comuni tra dati miRNA e mirna da MIRDB

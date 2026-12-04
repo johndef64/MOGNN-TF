@@ -51,13 +51,13 @@ mirna_data_top_100.tsv, molecular_subtype.csv, adj_matrix_biogrid.npz,
 standardized_mirna_mrna_edge_filtered_at_eight_with_top_100_mirna.npz,
 tf_gene_adj_global.npz, tf_nodes_all_in_vocab.csv}`.
 
-## 6. Training MOGNN-TF (configurazione finale tesi: GCN, 700 geni, 200 TF, γ=0.98)
+## 6. Training MOGNN-TF (configurazione finale: GCN, 700 geni, 200 TF, γ=0.98)
 
 ```bash
 python scripts/train.py --config configs/config.yml
 ```
 
-## 7. Ablation studies (riproduzione tabelle tesi)
+## 7. Ablation studies (riproduzione delle tabelle di ablation)
 
 ```bash
 # Tab. confronto baseline, Tab. ablation geni, sampler, TF, split ratio

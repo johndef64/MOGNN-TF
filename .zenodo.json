@@ -1,0 +1,23 @@
+{
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "De Filippis, Giovanni Maria",
+      "affiliation": "University of Naples Federico II",
+      "orcid": "0009-0002-8395-0724"
+    },
+    {
+      "name": "Rinaldi, Antonio Maria",
+      "affiliation": "University of Naples Federico II",
+      "orcid": "0000-0001-7003-4781"
+    },
+    {
+      "name": "Tommasino, Cristian",
+      "affiliation": "University of Naples Federico II",
+      "orcid": "0000-0001-9763-8745"
+    }
+  ],
+  "description": "<p>Code and supplementary material accompanying the manuscript submitted to\n<em>IEEE Journal of Biomedical and Health Informatics</em>:</p>\n<blockquote>\n<p><strong>MOGNN-TF: a heterogeneous graph neural network integrating\ntranscription-factor regulation for pan-cancer molecular subtype\nclassification</strong></p>\n</blockquote>\n<p>MOGNN-TF integrates gene expression, copy-number variation and miRNA\nexpression from the TCGA Pan-Cancer Atlas into a heterogeneous\nmulti-relational graph, extending the multimodal GNN framework of Li &amp;\nNabavi (2024) with an explicit transcription-factor layer derived from\nTFLink. The model is evaluated on the 27-class iCluster molecular subtype\ntaxonomy of Hoadley et al. (2018).</p>\n<h2>Supplementary material</h2>\n<p>Supplementary Tables <strong>S1–S6</strong> and Supplementary <strong>Figure S1</strong>, as referenced\nby the manuscript, are provided in <code>supplementary/</code>:</p>\n<ul>\n<li><code>supplementary.pdf</code> — the supplementary document; table and figure labels\nmatch the manuscript exactly</li>\n<li><code>supplementary/tables/</code> — a machine-readable CSV for every table, including\nthe complete 27-subtype × 200-TF ranking behind Table S4, which the\npublished caption releases with the project code</li>\n<li><code>supplementary/README.md</code> — per-table notes and the pipeline stage that\nproduces each table</li>\n</ul>\n<h2>Repository contents</h2>\n<ul>\n<li><code>src/multiomics_gnn/</code> — the model: heterogeneous graph construction, GCN/GAT\nbackbones with the transcription-factor layer, training and evaluation</li>\n<li><code>scripts/</code> — command-line entry points for preprocessing, training,\nhyperparameter search and statistical analysis</li>\n<li><code>configs/config_final.yml</code> — the final configuration reported in Table S5\n(Optuna trial 18, selected by validation macro-F1)</li>\n<li><code>configs/sweep_*.yml</code> — sweep definitions for all five ablations</li>\n<li><code>benchmark/</code> — vendored third-party baselines used in the comparison:\nLi24 (GAT and GCN backbones) and MoGCN</li>\n<li><code>Makefile</code> — end-to-end pipeline orchestration</li>\n</ul>\n<p>Preprocessing derives the graph priors from BioGRID (gene–gene), miRDB\n(miRNA–target) and TFLink (transcription factor–target). Per-class and\nablation results are reported as mean ± s.d. over eleven seeds on the test\nset. See <code>README.md</code> for the full reproduction protocol.</p>\n<h2>Third-party components</h2>\n<p>The baselines under <code>benchmark/</code> are redistributed unmodified under their own\nlicenses; copyright remains with their original authors. See\n<code>benchmark/README.md</code> for attribution details.</p>\n<h2>License</h2>\n<p>MIT, except where third-party licenses apply as noted above.</p>"
+}

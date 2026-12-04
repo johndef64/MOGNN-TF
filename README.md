@@ -2,7 +2,7 @@
 
 **Multi-Omics Graph Neural Network with Transcription Factors for pan-cancer molecular subtype prediction.**
 
-https://doi.org/10.5281/zenodo.21475911
+https://doi.org/10.5281/zenodo.21474943 (all versions; v1.1.0: 10.5281/zenodo.21475911)
 
 MOGNN-TF integrates gene expression, copy number variation and miRNA expression
 from the TCGA Pan-Cancer Atlas into a heterogeneous multi-relational graph,
@@ -104,7 +104,7 @@ make analysis                # Friedman + Wilcoxon-Holm on whatever is in result
 
 # Full reproduction (paper)
 make optuna                  # 35 trials, ~10h — update config_final.yml with the best
-make ablation                # ~450 runs across the 5 thesis tables
+make ablation                # ~450 runs across the 5 ablation tables
 make analysis
 ```
 
@@ -113,7 +113,7 @@ Per-ablation targets are also available (one per paper table):
 `ablation-tf`, `ablation-split-ratio` (each with a matching `-smoke`
 variant). Run `make help` for the full list.
 
-> **Note.** `config.yml` is Laterza's starting setup before tuning;
+> **Note.** `config.yml` is the starting setup before tuning;
 > `config_final.yml` is the result of the Optuna study (trial 18 + the
 > full TF layer) and is the configuration reported in the paper tables.
 > All ablations are run on top of `config_final.yml`.
@@ -189,7 +189,7 @@ tf_nodes_all_in_vocab.csv
 
 | File | Purpose |
 |---|---|
-| [configs/config.yml](configs/config.yml) | Starting baseline used by Laterza before hyperparameter search. `gat_tf`, no TF nodes, `num_epochs=50`, `lr=0.01`, random sampler. |
+| [configs/config.yml](configs/config.yml) | Starting baseline used before hyperparameter search. `gat_tf`, no TF nodes, `num_epochs=50`, `lr=0.01`, random sampler. |
 | [configs/config_final.yml](configs/config_final.yml) | **Paper final configuration** (Optuna trial 18 + TF layer). `gcn_tf`, 700 genes + 100 miRNA + 200 TF, full prior knowledge (`gene_gene` / `mirna_*` / `tf_*` all True), `lr=0.0008`, `dropout=0.2`, `weighted` sampler with `γ=0.98`, `num_epochs=100`, `batch_size=64`. |
 | [configs/sweep_*.yml](configs/) | One sweep file per paper table — `baseline`, `genes`, `sampler`, `tf`, `split_ratio` — plus a `*_smoke.yml` variant of each for quick checks. |
 
