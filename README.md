@@ -224,6 +224,10 @@ Concept DOI (all versions): [10.5281/zenodo.21474943](https://doi.org/10.5281/ze
   reduced to the baselines of the comparison (Li24, MoGCN).
 - **v1.1.1** ([10.5281/zenodo.24839361](https://doi.org/10.5281/zenodo.24839361)): same code
   as v1.1.0, author metadata corrected.
+- **v1.1.2** ([10.5281/zenodo.25017060](https://doi.org/10.5281/zenodo.25017060)): maintenance
+  release. TCGA downloads from stable UCSC Xena URLs with SHA-256 checks, frozen RefSeq
+  snapshot, `make data-splits` and `make data-verify`, documentation aligned with the
+  Makefile, Supplementary Table S2 label corrected (C25). Model code and results unchanged.
 
 <!-- ## Citation
 
