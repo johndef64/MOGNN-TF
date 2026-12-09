@@ -76,6 +76,13 @@ datasets/data/
 datasets/refseq2gene_mappings.tsv
 revision/*
 paper/*
+slurm/*
+
+# Frozen reference tables (tracked despite the *.json / *.tsv rules above)
+!resources/*.json
+!resources/*.tsv
+# HGNC conversion table read by scripts/preprocessing/priors/load_interaction.py
+!scripts/preprocessing/priors/hgcn_mart_conversion_table.zip
 
 # Local-only directories (manuscript sources, scratch tests)
 docs/

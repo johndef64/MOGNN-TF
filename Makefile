@@ -11,8 +11,12 @@
 #   make clean            # remove caches and intermediate outputs
 
 PY ?= python
+SPLIT_SEEDS ?= 42 43 44 45 46
 
-.PHONY: help install data data-download data-omics data-priors data-wrap \
+# The package is importable without `pip install -e .`
+export PYTHONPATH := src$(if $(PYTHONPATH),:$(PYTHONPATH))
+
+.PHONY: help install data data-download data-omics data-priors data-wrap data-splits data-verify \
         train train-final \
         optuna optuna-smoke \
         ablation ablation-baseline ablation-genes ablation-sampler ablation-tf ablation-split-ratio \
@@ -23,7 +27,8 @@ PY ?= python
 help:
 	@echo "Targets:"
 	@echo "  install                    - pip install -e ."
-	@echo "  data                       - run full preprocessing pipeline"
+	@echo "  data                       - run full preprocessing pipeline (download -> splits)"
+	@echo "  data-verify                - check data/ against resources/data_manifest.json"
 	@echo ""
 	@echo "  train                      - single run, starting baseline (configs/config.yml)"
 	@echo "  train-final                - single run, paper final config (configs/config_final.yml)"
@@ -47,7 +52,7 @@ install:
 # --------------------------------------------------------------------
 # Data preprocessing pipeline
 # --------------------------------------------------------------------
-data: data-download data-omics data-priors data-wrap
+data: data-download data-omics data-priors data-wrap data-splits
 
 data-download:
 	$(PY) scripts/download_pancan.py --out data/raw/tcga_pancan
@@ -62,13 +67,31 @@ data-download:
 data-omics:
 	$(PY) scripts/preprocessing/omics/process_data_pancan.py
 
+# RefSeq -> gene symbol for the miRDB targets. The published runs used a frozen
+# snapshot (resources/refseq2gene_mappings.tsv, May 2026): mygene.info revises its
+# annotations, so a live query no longer returns the same mapping.
+# REFRESH_REFSEQ=1 re-queries the live service instead (needs `pip install mygene`).
 data-priors:
 	$(PY) scripts/preprocessing/priors/get_raw_data.py
+ifeq ($(REFRESH_REFSEQ),1)
 	$(PY) scripts/preprocessing/priors/refseq2gene.py
+else
+	mkdir -p data/prior_knowledge
+	cp resources/refseq2gene_mappings.tsv data/prior_knowledge/refseq2gene_mappings.tsv
+endif
 	$(PY) scripts/preprocessing/priors/load_interaction.py
 
 data-wrap:
 	$(PY) scripts/preprocessing/omics/data_wrapper.py
+
+# Stratified 60/20/20 splits, written once before training (the runner would
+# otherwise create them on the fly, racing when jobs run in parallel).
+data-splits:
+	$(PY) scripts/make_splits.py --seeds $(SPLIT_SEEDS)
+
+# Hashes of every prepared file against the data the published results used.
+data-verify:
+	$(PY) scripts/verify_data.py --strict
 
 # --------------------------------------------------------------------
 # Single-run training
