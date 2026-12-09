@@ -16,7 +16,7 @@ the 27-class iCluster molecular subtype taxonomy of Hoadley et al. (2018).
 .
 ├── configs/                       # YAML configuration files
 │   ├── config.yml                 # starting baseline (pre-Optuna)
-│   ├── config_final.yml           # paper final config (Optuna trial 18 + TF)
+│   ├── config_final.yml           # final config (Optuna trial 18 + TF)
 │   └── sweep_*.yml                # 5 ablations × (full / smoke) = 10 files
 ├── src/multiomics_gnn/            # importable Python package
 │   ├── base_ml/                   # Trainer, EarlyStopper, Scheduler, Sampler
@@ -44,7 +44,7 @@ the 27-class iCluster molecular subtype taxonomy of Hoadley et al. (2018).
 ├── resources/                     # frozen RefSeq mapping, data manifest
 ├── benchmark/                     # vendored baselines (Li24, MoGCN)
 ├── supplementary/                 # supplementary material (S1-S6, Figure S1)
-│   ├── supplementary.pdf          # as referenced by the manuscript
+│   ├── supplementary.pdf          # Tables S1-S6 and Figure S1
 │   ├── supplementary.tex          # LaTeX source of the PDF
 │   └── tables/                    # machine-readable version of every table
 ├── Makefile                       # pipeline orchestration
@@ -86,11 +86,11 @@ pip install -e .
 > [PyG installation guide](https://pytorch-geometric.readthedocs.io/en/2.7.0/install/installation.html)
 > for other CUDA versions.
 
-## Reproducing the paper
+## Reproducing the results
 
-The paper protocol is **Optuna → ablations → analysis**. Two equivalent
+The full protocol is **Optuna → ablations → analysis**. Two equivalent
 workflows are exposed: a *smoke* path (~30 min, sanity-check that the
-whole pipeline runs), and a *full* path (matches the paper, hundreds of
+whole pipeline runs), and a *full* path (reproduces the reported results, hundreds of
 GPU-hours).
 
 ```bash
@@ -100,25 +100,25 @@ make data-verify             # check data/ against the data of the published res
 
 # Smoke (quick verification)
 make train                   # 1 run with pre-Optuna baseline (configs/config.yml)
-make train-final             # 1 run with paper final config (configs/config_final.yml)
+make train-final             # 1 run with the final config (configs/config_final.yml)
 make optuna-smoke            # 3 Optuna trials, ~30 min
 make ablation-smoke          # ~15 short runs across all 5 ablations
 make analysis                # Friedman + Wilcoxon-Holm on whatever is in results/
 
-# Full reproduction (paper)
+# Full reproduction
 make optuna                  # 35 trials, ~10h — update config_final.yml with the best
 make ablation                # ~450 runs across the 5 ablation tables
 make analysis
 ```
 
-Per-ablation targets are also available (one per paper table):
+Per-ablation targets are also available (one per results table):
 `make ablation-baseline`, `ablation-genes`, `ablation-sampler`,
 `ablation-tf`, `ablation-split-ratio` (each with a matching `-smoke`
 variant). Run `make help` for the full list.
 
 > **Note.** `config.yml` is the starting setup before tuning;
 > `config_final.yml` is the result of the Optuna study (trial 18 + the
-> full TF layer) and is the configuration reported in the paper tables.
+> full TF layer) and is the configuration reported in the results tables.
 > All ablations are run on top of `config_final.yml`.
 
 The individual preprocessing/training steps are detailed in
@@ -146,9 +146,9 @@ instead of `make train`.
 
 ## Supplementary Material
 
-The manuscript refers to Supplementary Tables **S1–S6** and Supplementary
-**Figure S1**. They live in [supplementary/](supplementary/), together with a
-machine-readable CSV for every table. Labels match the manuscript exactly.
+Supplementary Tables **S1–S6** and Supplementary **Figure S1** live in
+[supplementary/](supplementary/), together with a machine-readable CSV for every
+table.
 
 | ID | Content | Machine-readable source |
 | --- | --- | --- |
@@ -210,8 +210,8 @@ splits/splits_seed_{42..46}/       # stratified 60/20/20 train/val/test indices
 | File | Purpose |
 |---|---|
 | [configs/config.yml](configs/config.yml) | Starting baseline used before hyperparameter search. `gat_tf`, no TF nodes, `num_epochs=50`, `lr=0.01`, random sampler. |
-| [configs/config_final.yml](configs/config_final.yml) | **Paper final configuration** (Optuna trial 18 + TF layer). `gcn_tf`, 700 genes + 100 miRNA + 200 TF, full prior knowledge (`gene_gene` / `mirna_*` / `tf_*` all True), `lr=0.0008`, `dropout=0.2`, `weighted` sampler with `γ=0.98`, `num_epochs=100`, `batch_size=64`. |
-| [configs/sweep_*.yml](configs/) | One sweep file per paper table — `baseline`, `genes`, `sampler`, `tf`, `split_ratio` — plus a `*_smoke.yml` variant of each for quick checks. |
+| [configs/config_final.yml](configs/config_final.yml) | **Final configuration** (Optuna trial 18 + TF layer). `gcn_tf`, 700 genes + 100 miRNA + 200 TF, full prior knowledge (`gene_gene` / `mirna_*` / `tf_*` all True), `lr=0.0008`, `dropout=0.2`, `weighted` sampler with `γ=0.98`, `num_epochs=100`, `batch_size=64`. |
+| [configs/sweep_*.yml](configs/) | One sweep file per results table — `baseline`, `genes`, `sampler`, `tf`, `split_ratio` — plus a `*_smoke.yml` variant of each for quick checks. |
 
 All ablations apply their overrides on top of `config_final.yml`.
 
@@ -220,8 +220,8 @@ All ablations apply their overrides on top of `config_final.yml`.
 Concept DOI (all versions): [10.5281/zenodo.21474943](https://doi.org/10.5281/zenodo.21474943).
 
 - **v1.0.0** ([10.5281/zenodo.21474944](https://doi.org/10.5281/zenodo.21474944)): first release.
-- **v1.1.0** ([10.5281/zenodo.21475911](https://doi.org/10.5281/zenodo.21475911)): code and
-  supplementary material accompanying the submitted manuscript.
+- **v1.1.0** ([10.5281/zenodo.21475911](https://doi.org/10.5281/zenodo.21475911)): `benchmark/`
+  reduced to the baselines of the comparison (Li24, MoGCN).
 - **v1.1.1** ([10.5281/zenodo.24839361](https://doi.org/10.5281/zenodo.24839361)): same code
   as v1.1.0, author metadata corrected.
 

@@ -31,12 +31,12 @@ help:
 	@echo "  data-verify                - check data/ against resources/data_manifest.json"
 	@echo ""
 	@echo "  train                      - single run, starting baseline (configs/config.yml)"
-	@echo "  train-final                - single run, paper final config (configs/config_final.yml)"
+	@echo "  train-final                - single run, final config (configs/config_final.yml)"
 	@echo ""
 	@echo "  optuna-smoke               - Optuna quick check (3 trials, 30 min)"
-	@echo "  optuna                     - Optuna full study (35 trials, 10h, as in paper)"
+	@echo "  optuna                     - Optuna full study (35 trials, 10h)"
 	@echo ""
-	@echo "  ablation-<name>            - reproduce paper Table <name> (full)"
+	@echo "  ablation-<name>            - reproduce results Table <name> (full)"
 	@echo "  ablation-<name>-smoke      - quick smoke version of the same ablation"
 	@echo "  <name> in: baseline, genes, sampler, tf, split-ratio"
 	@echo "  ablation                   - all 5 ablations (hundreds of runs!)"
@@ -97,7 +97,7 @@ data-verify:
 # Single-run training
 # --------------------------------------------------------------------
 # `train`       : starting baseline (configs/config.yml, pre-Optuna setup)
-# `train-final` : paper final configuration (configs/config_final.yml, trial 18 + TF)
+# `train-final` : final configuration (configs/config_final.yml, trial 18 + TF)
 train:
 	$(PY) scripts/train.py --config configs/config.yml
 
@@ -117,11 +117,11 @@ optuna:
 	    --n-trials 35 --timeout-hours 10 --study-name pancan_optuna_full
 
 # --------------------------------------------------------------------
-# Ablation studies (one target per paper table)
+# Ablation studies (one target per results table)
 # --------------------------------------------------------------------
 # Each *-smoke target uses 1-2 seeds and 10 epochs for a quick end-to-end
-# sanity check. The non-smoke targets reproduce the full table reported in
-# the paper (tens to hundreds of runs each). All use config_final.yml as
+# sanity check. The non-smoke targets reproduce the full results table
+# (tens to hundreds of runs each). All use config_final.yml as
 # the base configuration.
 
 ablation-baseline:

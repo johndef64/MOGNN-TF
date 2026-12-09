@@ -1,15 +1,8 @@
 # Supplementary Material
 
-Supplementary material for:
-
-> **MOGNN-TF: a heterogeneous graph neural network integrating transcription-factor
-> regulation for pan-cancer molecular subtype classification**
-
-The manuscript refers to Supplementary Tables **S1–S6** and Supplementary
-**Figure S1**. This directory is the authoritative home of that material: the
-compiled PDF plus a machine-readable CSV for every table.
-
-Labels here match the manuscript exactly — `S1` in the paper is `S1` here.
+Supplementary material of MOGNN-TF: Supplementary Tables **S1–S6** and
+Supplementary **Figure S1**. This directory holds the compiled PDF plus a
+machine-readable CSV for every table.
 
 All tables report results produced by the pipeline in this repository, run on the
 TCGA Pan-Cancer Atlas cohort under `configs/config_final.yml`. Per-class and
@@ -19,7 +12,7 @@ ablation figures are means ± s.d. over eleven seeds on the test set.
 
 | File | Description |
 | --- | --- |
-| [`supplementary.pdf`](supplementary.pdf) | The supplementary document as referenced by the manuscript (S1–S6, Figure S1) |
+| [`supplementary.pdf`](supplementary.pdf) | The supplementary document (S1–S6, Figure S1) |
 | [`supplementary.tex`](supplementary.tex) | LaTeX source of the document |
 | [`tables/`](tables/) | Machine-readable version of every table (see below) |
 
@@ -42,7 +35,7 @@ releases labelled it C24, a cluster absent from the cohort (LAML). Values unchan
 Aggregation across runs is done by `scripts/collect_results.py`; the Wilcoxon
 signed-rank tests with Holm correction reported in S3 come from
 `scripts/analysis/analize_metrics.py`. Both are invoked by `make analysis`.
-See the [main README](../README.md#reproducing-the-paper) for the full protocol.
+See the [main README](../README.md#reproducing-the-results) for the full protocol.
 
 ### Notes on individual tables
 
@@ -73,7 +66,7 @@ Table S5 are reproduced verbatim by it.
 
 The repository ships the complete pipeline — preprocessing, model, sweep
 configurations and analysis — so the experiments behind these tables can be re-run
-end to end. See [Reproducing the paper](../README.md#reproducing-the-paper).
+end to end. See [Reproducing the results](../README.md#reproducing-the-results).
 
 Note that the full protocol is on the order of hundreds of GPU-hours, and that
 exact numerical agreement additionally depends on the CUDA/PyTorch build, since

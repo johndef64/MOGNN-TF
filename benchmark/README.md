@@ -1,8 +1,7 @@
 # Benchmark baselines
 
 This directory vendors the third-party implementations used to produce the
-baseline columns of the model comparison reported in the manuscript and in
-Supplementary Table S1.
+baseline columns of the model comparison and of Supplementary Table S1.
 
 Both are redistributed under their own licenses so that the comparison can be
 re-run from a single checkout. **Copyright remains with the original authors.**
@@ -72,8 +71,8 @@ correspond to the versions available at the time the benchmark was run.
 
 ## Methods surveyed but not included
 
-The following methods were reviewed during method selection and are cited in the
-Related Work section of the manuscript, but contribute to no reported result.
+The following methods were reviewed during method selection and were considered
+as related work, but contribute to no reported result.
 Their implementations are not vendored here; refer to the original repositories.
 
 | Method | Approach |
