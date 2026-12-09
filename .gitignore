@@ -74,6 +74,8 @@ models/
 notes/
 datasets/data/
 datasets/refseq2gene_mappings.tsv
+revision/*
+paper/*
 
 # Local-only directories (manuscript sources, scratch tests)
 docs/
@@ -81,6 +83,7 @@ docs*/
 Tests/
 tcga-pancan/
 analysis/*
+CLAUDE.md
 
 # Benchmark outputs
 benchmark/AMOGEL/output/
