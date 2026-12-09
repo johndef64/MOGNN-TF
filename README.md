@@ -2,7 +2,7 @@
 
 **Multi-Omics Graph Neural Network with Transcription Factors for pan-cancer molecular subtype prediction.**
 
-https://doi.org/10.5281/zenodo.21474943 (all versions; v1.1.0: 10.5281/zenodo.21475911)
+https://doi.org/10.5281/zenodo.21474943 (concept DOI, all versions). See [Versions](#versions) for the DOI of each release.
 
 MOGNN-TF integrates gene expression, copy number variation and miRNA expression
 from the TCGA Pan-Cancer Atlas into a heterogeneous multi-relational graph,
@@ -34,11 +34,14 @@ the 27-class iCluster molecular subtype taxonomy of Hoadley et al. (2018).
 │   ├── run_sweep.py
 │   ├── run_optuna.py
 │   ├── collect_results.py
-│   ├── download_pancan.py
+│   ├── download_pancan.py         # TCGA matrices from UCSC Xena, SHA-256 checked
+│   ├── make_splits.py             # stratified splits, split seeds 42-46
+│   ├── verify_data.py             # prepared data against resources/data_manifest.json
 │   ├── analysis/                  # statistical tests
 │   └── preprocessing/
 │       ├── omics/                 # TCGA omics processing
 │       └── priors/                # BioGRID / miRDB / TFLink
+├── resources/                     # frozen RefSeq mapping, data manifest
 ├── benchmark/                     # vendored baselines (Li24, MoGCN)
 ├── supplementary/                 # supplementary material (S1-S6, Figure S1)
 │   ├── supplementary.pdf          # as referenced by the manuscript
@@ -46,8 +49,7 @@ the 27-class iCluster molecular subtype taxonomy of Hoadley et al. (2018).
 │   └── tables/                    # machine-readable version of every table
 ├── Makefile                       # pipeline orchestration
 ├── pyproject.toml                 # package metadata + dependencies
-├── environment.yml                # conda environment
-└── requirements.txt
+└── environment.yml                # conda environment
 ```
 
 Generated data live in `data/`, experiment outputs in `results/`,
@@ -93,7 +95,8 @@ GPU-hours).
 
 ```bash
 make install                 # editable install
-make data                    # one-off: TCGA + BioGRID + miRDB + TFLink → data/
+make data                    # one-off: TCGA + BioGRID + miRDB + TFLink → data/, then the splits
+make data-verify             # check data/ against the data of the published results
 
 # Smoke (quick verification)
 make train                   # 1 run with pre-Optuna baseline (configs/config.yml)
@@ -183,7 +186,24 @@ adj_matrix_biogrid.npz
 standardized_mirna_mrna_edge_filtered_at_eight_with_top_100_mirna.npz
 tf_gene_adj_global.npz
 tf_nodes_all_in_vocab.csv
+splits/splits_seed_{42..46}/       # stratified 60/20/20 train/val/test indices
 ```
+
+### Data integrity
+
+- **TCGA matrices.** `scripts/download_pancan.py` downloads them from the UCSC
+  Xena hubs and checks each file against the SHA-256 of the file used in the
+  published work. It stops with an error if a file is missing or has changed upstream.
+- **RefSeq to gene symbol.** The miRDB targets are mapped with the snapshot of
+  May 2026 used by the published runs, frozen in
+  `resources/refseq2gene_mappings.tsv`. mygene.info revises its annotations, so a
+  live query returns a slightly different mapping; `REFRESH_REFSEQ=1 make data-priors`
+  re-queries it on purpose (needs `pip install mygene`).
+- **Prepared data.** `make data-verify` hashes the 41 files written by `make data`
+  (priors, training inputs, splits of seeds 42-46) against
+  `resources/data_manifest.json`.
+- **Splits.** `make data-splits` writes the splits once, before training, with the
+  same generator the training runner uses.
 
 ## Configuration
 
@@ -194,6 +214,16 @@ tf_nodes_all_in_vocab.csv
 | [configs/sweep_*.yml](configs/) | One sweep file per paper table — `baseline`, `genes`, `sampler`, `tf`, `split_ratio` — plus a `*_smoke.yml` variant of each for quick checks. |
 
 All ablations apply their overrides on top of `config_final.yml`.
+
+## Versions
+
+Concept DOI (all versions): [10.5281/zenodo.21474943](https://doi.org/10.5281/zenodo.21474943).
+
+- **v1.0.0** ([10.5281/zenodo.21474944](https://doi.org/10.5281/zenodo.21474944)): first release.
+- **v1.1.0** ([10.5281/zenodo.21475911](https://doi.org/10.5281/zenodo.21475911)): code and
+  supplementary material accompanying the submitted manuscript.
+- **v1.1.1** ([10.5281/zenodo.24839361](https://doi.org/10.5281/zenodo.24839361)): same code
+  as v1.1.0, author metadata corrected.
 
 <!-- ## Citation
 

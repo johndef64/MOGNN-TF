@@ -157,6 +157,11 @@ python refseq2gene.py
 ```
 Converts RefSeq identifiers from the miRDB database to standardized gene symbols using the MyGene API.
 
+> **Not run by default.** The published results used the mapping of May 2026, frozen in
+> `resources/refseq2gene_mappings.tsv`, which `make data-priors` copies into `data/prior_knowledge/`.
+> mygene.info revises its annotations, so a live query returns a slightly different mapping.
+> Run this step only to refresh it on purpose: `REFRESH_REFSEQ=1 make data-priors`.
+
 **Processing Steps:**
 1. Filters miRDB data for human miRNAs (prefix "hsa-")
 2. Extracts unique RefSeq IDs (format "NM_XXXXXX")

@@ -36,6 +36,9 @@ ablation figures are means ± s.d. over eleven seeds on the test set.
 | **S5** | Final MOGNN-TF configuration (Optuna trial 18) | [`S5_hyperparameters.csv`](tables/S5_hyperparameters.csv) · [`S5_config_final.yml`](tables/S5_config_final.yml) | `make optuna` |
 | **S6** | Effect of the training fraction (80 / 70 / 60 / 50 %) | [`S6_train_fraction.csv`](tables/S6_train_fraction.csv) | `make ablation-split-ratio` → `make analysis` |
 
+**Correction (v1.1.2).** In Table S2 the row with support 56 is cluster C25; earlier
+releases labelled it C24, a cluster absent from the cohort (LAML). Values unchanged.
+
 Aggregation across runs is done by `scripts/collect_results.py`; the Wilcoxon
 signed-rank tests with Holm correction reported in S3 come from
 `scripts/analysis/analize_metrics.py`. Both are invoked by `make analysis`.
